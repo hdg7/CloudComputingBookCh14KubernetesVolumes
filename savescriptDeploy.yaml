@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: savescript-app
+  labels:
+    app: savescript
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: savescript
+  template:
+    metadata:
+      labels:
+        app: savescript
+    spec:
+      volumes:
+      - name: savescript-storage
+        persistentVolumeClaim:
+          claimName: save-pvc
+      containers:
+      - name: savescript-app
+        image: savescript
+        imagePullPolicy: IfNotPresent
+        volumeMounts:
+        - mountPath: /mnt/data
+          name: savescript-storage
+---
+kind: Service
+apiVersion: v1
+metadata:
+  name: savescript-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: savescript
+  ports:
+  - port: 8080
