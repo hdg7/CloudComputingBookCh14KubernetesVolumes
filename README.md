@@ -1,3 +1,9 @@
+# Chapter 14 Volumes on Kubernetes
+
+This repository contains the Volumes on Kubernetes tutorial mentioned in **Chapter 14** of the book:
+
+[**Cloud Computing for Artificial Intelligence: Concepts, Methods, and Practical Tools**](https://amzn.eu/d/02lMPIKf)
+
 # Extending Multi-Service Kubernetes Setup: Adding Volumes and a Save Script
 
 This guide explains how to extend a multi-service Kubernetes cluster by adding **Persistent Volumes** and a custom script that saves files within the volume, while continuing to use **Ingress** for traffic routing.
